@@ -212,12 +212,10 @@ def generate_page(markdown, template_path, output_path, base_path):
     html = markdown_to_html_node(markdown_content).to_html()
     title = extract_title(markdown)
     output = template.replace("{{ Title }}", title).replace("{{ Content }}", html)
-    href_string = "href=\"\""
-    source_string = "src=\"\""
-    if href_string in output:
-        output = output.replace(href_string, f"href=\"{base_path}\"")
-    if source_string in output:
-        output = output.replace(source_string, f"src=\"{base_path}\"")
+    output = output.replace('src="/', f'src="/{base_path.strip("/")}/')
+    output = output.replace('href="/', f'href="/{base_path.strip("/")}/')
+
+    print(output)
 
     if not os.path.exists(os.path.dirname(output_path)):
         os.makedirs(os.path.dirname(output_path))
