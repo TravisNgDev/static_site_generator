@@ -25,7 +25,7 @@ def copy_static_to_public(static_dir, public_dir):
 
 def main():
     base_path = sys.argv[1] if len(sys.argv) > 1 else "/"
-    copy_static_to_public("static", "public")
+    copy_static_to_public("static", "docs")
     generate_pages_recursive("content", "template.html", "docs", base_path)
 
 if __name__ == "__main__":
